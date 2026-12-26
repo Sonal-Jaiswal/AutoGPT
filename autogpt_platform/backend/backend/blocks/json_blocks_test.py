@@ -53,6 +53,8 @@ async def test_a_bare_number_past_64_bits_fails_without_a_location():
     "json_str",
     [
         '{"max":18446744073709551615,"min":-9223372036854775808}',
+        # The decimal makes the scan run, so it meets both bounds itself.
+        '{"max":18446744073709551615,"min":-9223372036854775808,"x":0.5}',
         '{"id":"123456789012345678901234"}',
         '{"x":0.1234567890123456789012345}',
         '{"x":123456789012345678901234.5,"y":1e30}',
